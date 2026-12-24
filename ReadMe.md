@@ -116,7 +116,7 @@ Then open your browser and navigate to `http://localhost:8000`.
 - **Save on Eject Protection**: Added a data protection layer that detects disk modifications. When ejecting a modified disk or hard disk image, the emulator prompts the user to download the updated image, ensuring that in-game progress or code changes are never lost.
 - **Save Any Mounted Image**: **File ▸ Save Disk 1 / Save Disk 2 · Pri. Disk / Save Sec. Disk / Save Tape** flush the image from the virtual file system and download it immediately, so cloud-mounted titles (World of SAM library, URL loading) can be kept locally; the entries grey out for empty drives and a successful save clears the modified flag.
 - **Mouse Stabilization (Pointer Lock)**: Deeply integrated the **Pointer Lock API** to solve the long-standing "jumping cursor" bug found in the original executable. Provides a perfectly smooth and precise control experience regardless of window scaling.
-- **World of SAM Software Library (WOS Edition)**: The **World of SAM** logo on the right of the menu bar opens a built-in catalogue of **481 titles** (Games / Demos / Utilities). Browse screenshot cards, sort and page through them, then click a title to download its disk image on demand (through the Corsfix proxy), mount it and auto-boot it — no local files or additional server required.
+- **World of SAM Software Library (WOS Edition)**: The **World of SAM** logo on the right of the menu bar opens a built-in catalogue of **487 titles** (Games / Demos / Utilities). Browse screenshot cards, sort and page through them, then click a title to download its disk image on demand (through the Corsfix proxy), mount it and auto-boot it — no local files or additional server required.
 
 ### World of SAM Software Library (WOS Edition)
 
@@ -133,9 +133,9 @@ v1.2.17 adds a native browser for the [World of SAM](https://www.worldofsam.org/
   - `.zip` / `.7z` / `.gz` → extracted in-browser with `7z-wasm` first, then routed by the inner extension.
   - Products offering several images open a small picker inside the library.
   - The interface follows the media: `.hdf` switches to **AtomLite**, and picking a floppy or tape title afterwards switches back to **Floppy** and ejects the hard disk, so the previously attached HDF can no longer hijack the boot. The image is kept in IndexedDB across that reload (downloaded once), and unsaved hard-disk changes are offered for saving first.
-- **Catalogue source**: the generator reads World of SAM's **JSON API** (`/api/products.json` plus per-product details) instead of scraping HTML. 398 of the 481 titles have a playable image. A small hand-maintained list ([tools/library-extra.json](tools/library-extra.json)) covers titles the API does not return, including 10 with playable images from Google Drive, Dropbox, GitHub releases, archive.org and the publisher's own site. Copyright-restricted titles are **filtered out entirely** rather than shown as locked; products with no hosted image show **No download ↗** and link to their World of SAM page.
+- **Catalogue source**: the generator reads World of SAM's **JSON API** (`/api/products.json` plus per-product details) instead of scraping HTML. 405 of the 487 titles have a playable image. A small hand-maintained list ([tools/library-extra.json](tools/library-extra.json)) covers titles the API does not return, including 10 with playable images from Google Drive, Dropbox, GitHub releases, archive.org and the publisher's own site. Copyright-restricted titles are **filtered out entirely** rather than shown as locked; products with no hosted image show **No download ↗** and link to their World of SAM page.
 - **About link and expiry**: after a title boots, an **About this software…** link appears in the status bar and points to that title's World of SAM product page. The bundled catalogue is an expiring snapshot: opening the library warns once when it is over 14 days old, and a failed download offers the product page as a fallback. While the library is open the emulator is paused; it resumes as soon as the selected title boots. Big images show download progress (`57% (19.3 / 33.9 MB)`), and `.hdf` titles switch to AtomLite, reload once, then attach the image to Primary Master automatically.
-- **Refreshing / local setup**: the snapshot is shipped as [wasm/deploy/library-data.js](wasm/deploy/library-data.js) and regenerated weekly in CI. Rebuild it any time with `node tools/build-library.mjs` (no dependencies, ~20 s). Two Outsoftware downloads are not committed; `node tools/prefetch-media.mjs` fetches them at build time and is also called from `Run.bat` / `run.sh` before starting the local server.
+- **Refreshing / local setup**: the snapshot is shipped as [wasm/deploy/library-data.js](wasm/deploy/library-data.js) and regenerated weekly in CI. Rebuild it any time with `node tools/build-library.mjs` (no dependencies, ~20 s). Outsoftware downloads are not committed; `node tools/prefetch-media.mjs` fetches them from the generated manifests at build time and is also called from `Run.bat` / `run.sh` before starting the local server.
 
 ### Outsoftware Library (experimental)
 
@@ -143,11 +143,11 @@ v1.2.17 adds a native browser for the [World of SAM](https://www.worldofsam.org/
 
 This build is branded **v1.2.17 Software Library Edition**. The name stays source-neutral so more catalogues can be added without another rename; the About box lists both World of SAM and Outsoftware (experimental).
 
-An **Outsoftware** badge sits immediately to the right of the World of SAM logo. It opens the same library panel with a second catalogue: **32 SAM Coupé conversions** published by [Outsoftware](https://outsoftware.it/games/sam-coupe/), all playable. Browsing, search, sorting, paging, the multi-image picker and the "About this software…" link all work exactly as in the WOS library; clicking the WOS logo switches back, and clicking the active badge closes the panel.
+An **Outsoftware** badge sits immediately to the right of the World of SAM logo. It opens the same library panel with a second catalogue: **38 SAM Coupé conversions** published by [Outsoftware](https://outsoftware.it/games/sam-coupe/), all playable. Browsing, search, sorting, paging, the multi-image picker and the "About this software…" link all work exactly as in the WOS library; clicking the WOS logo switches back, and clicking the active badge closes the panel.
 
-- The catalogue is generated by `node tools/build-outsoftware.mjs` from the publisher's own catalogue page. It reads only entries that actually offer a ZIP and skips every title the publisher marks **DENIED** (currently Everyone's a Wally, Tony and Stevedore).
-- Outsoftware sends no CORS header, so its ZIPs are fetched at **build/local-start time** by `tools/prefetch-media.mjs` from the generated manifest `tools/prefetch-outsoftware.json` into `wasm/deploy/media/outsoftware/` (gitignored, ~6.9 MB for all 32). Nothing is committed and no mirror is operated by hand.
-- Multi-disk archives are sorted so **Disc 1** boots first; the next image is automatically mounted in **Disk 2**. Every image from the archive (Monkey Island 3, Wolfenstein 3D 6, …) is kept in a **stand-by tray**: open **File ▸ Disk 1 stand-by disks** and click an image to swap it into D1 without rebooting. The active disk is checked; changes made before a swap are kept in memory. Ejecting the drive discards the tray. **Known issue:** the published Monkey Island image has an `AUTO` file with no SAMDOS auto-run fields, so SAMDOS 2.2 reports `94 Wrong file type` instead of starting the loader; the launcher shows a warning. The WOS catalogue is untouched (481 / 398).
+- The catalogue is generated by `node tools/build-outsoftware.mjs` from the publisher's own catalogue page. It reads only entries that actually offer a ZIP and skips every title the publisher marks **DENIED** (currently Everyone's a Wally, Tony, Stevedore and Sydney Hunter).
+- Outsoftware sends no CORS header, so its ZIPs are fetched at **build/local-start time** by `tools/prefetch-media.mjs` from the generated manifest `tools/prefetch-outsoftware.json` into `wasm/deploy/media/outsoftware/` (gitignored, ~9.5 MB for all 38). Nothing is committed and no mirror is operated by hand.
+- Multi-disk archives are sorted so **Disc 1** boots first; the next image is automatically mounted in **Disk 2**. Every image from the archive (Monkey Island 3, Wolfenstein 3D 6, …) is kept in a **stand-by tray**: open **File ▸ Disk 1 stand-by disks** and click an image to swap it into D1 without rebooting. The active disk is checked; changes made before a swap are kept in memory. Ejecting the drive discards the tray. **Known issue:** the published Monkey Island image has an `AUTO` file with no SAMDOS auto-run fields, so SAMDOS 2.2 reports `94 Wrong file type` instead of starting the loader; the launcher shows a warning. The WOS catalogue is untouched (487 / 405).
 
 ### Cloud Loading Syntax
 You can load software directly via URL parameters. This will automatically download, mount, and **Auto-Boot** the emulator:
@@ -331,7 +331,7 @@ python -m http.server --directory wasm/deploy
 - **非阻塞式自定義模態視窗**: 將所有會導致執行中斷的瀏覽器原生彈窗 (`alert`, `confirm`, `prompt`) 替換為自定義 UI 系統。確保使用者在處理選單指令或錯誤提示時，模擬器的畫面與音效依然能在背景流暢運作。
 - **退出磁碟存檔提示**: 針對 WASM 虛擬環境實作了資料保護層。當使用者退出被修改過的磁碟或硬碟影像時，系統會自動彈出提示詢問是否存檔，確保遊戲進度或程式修改不會遺失。
 - **滑鼠操控穩定化 (Pointer Lock)**: 深度整合 **Pointer Lock API**，徹底修復了原版執行檔在特定縮放模式下下游標「亂跳」或噴走的長年 Bug。無論畫布如何縮放，都能提供極致流暢且精確的遊戲操控體驗。
-- **World of SAM 軟體圖書館 (WOS Edition)**: 選單列右側新增 **World of SAM** 標誌按鈕，開啟內建的 **481 個標題** 目錄（Games / Demos / Utilities）。可直接瀏覽截圖卡片、排序與翻頁，點擊標題即透過 Corsfix 代理下載磁碟影像並自動掛載開機，完全不需要本機檔案或額外伺服器。
+- **World of SAM 軟體圖書館 (WOS Edition)**: 選單列右側新增 **World of SAM** 標誌按鈕，開啟內建的 **487 個標題** 目錄（Games / Demos / Utilities）。可直接瀏覽截圖卡片、排序與翻頁，點擊標題即透過 Corsfix 代理下載磁碟影像並自動掛載開機，完全不需要本機檔案或額外伺服器。
 
 ### World of SAM 軟體圖書館 (WOS Edition)
 
@@ -348,9 +348,9 @@ v1.2.17 為模擬器加入了 [World of SAM](https://www.worldofsam.org/products
   - `.zip` / `.7z` / `.gz` → 先以 `7z-wasm` 在瀏覽器內解壓，再依內部副檔名掛載。
   - 若產品提供多個影像檔，會在圖書館內彈出選擇視窗。
   - 介面一律跟著媒體走：`.hdf` 切到 **AtomLite**，之後再挑磁片或錄音帶標題會**切回 Floppy** 並卸下硬碟，先前掛著的 HDF 就不會再搶走去開機；影像會暫存在 IndexedDB 中跨重載續用（只下載一次），若硬碟有未存的變更會先詢問是否存檔。
-- **目錄來源**: 產生器讀取 World of SAM 的 **JSON API**（`/api/products.json` 與各產品的詳細資料），不再解析 HTML。481 筆中有 398 筆具備可開機影像。API 沒收錄的標題由小型手工清單 [tools/library-extra.json](tools/library-extra.json) 補上，其中 10 筆可玩（來自 Google Drive、Dropbox、GitHub release、archive.org 與發行商官網）。版權限制的標題會**直接濾除**，不再顯示鎖定卡片；沒有提供影像的產品標示 **No download ↗**，點擊會另開新分頁前往其 World of SAM 頁面。
+- **目錄來源**: 產生器讀取 World of SAM 的 **JSON API**（`/api/products.json` 與各產品的詳細資料），不再解析 HTML。487 筆中有 405 筆具備可開機影像。API 沒收錄的標題由小型手工清單 [tools/library-extra.json](tools/library-extra.json) 補上，其中 10 筆可玩（來自 Google Drive、Dropbox、GitHub release、archive.org 與發行商官網）。版權限制的標題會**直接濾除**，不再顯示鎖定卡片；沒有提供影像的產品標示 **No download ↗**，點擊會另開新分頁前往其 World of SAM 頁面。
 - **About 連結與時效**: 標題開機後，狀態列右側會出現 **About this software…** 連結，指向該作品的 World of SAM 產品頁。內建目錄是有時效的快照：超過 14 天開啟圖書館時會提示一次，下載失敗時也會提供產品頁連結。圖書館開啟時模擬器會暫停，選定標題開機後立即恢復。
-- **更新與本機設定**: 快照隨專案附帶於 [wasm/deploy/library-data.js](wasm/deploy/library-data.js)，CI 每週重新產生；也可執行 `node tools/build-library.mjs` 隨時更新（無需額外套件，約 20 秒）。兩個 Outsoftware 下載檔不進版本控制，改由 `node tools/prefetch-media.mjs` 在建置時抓取；`Run.bat` / `run.sh` 啟動本機伺服器前也會先執行它。
+- **更新與本機設定**: 快照隨專案附帶於 [wasm/deploy/library-data.js](wasm/deploy/library-data.js)，CI 每週重新產生；也可執行 `node tools/build-library.mjs` 隨時更新（無需額外套件，約 20 秒）。Outsoftware 下載檔不進版本控制，改由 `node tools/prefetch-media.mjs` 在建置時抓取；`Run.bat` / `run.sh` 啟動本機伺服器前也會先執行它。
 
 ### Outsoftware 圖書館（experimental）
 
@@ -358,11 +358,11 @@ v1.2.17 為模擬器加入了 [World of SAM](https://www.worldofsam.org/products
 
 這個版本的版名是 **v1.2.17 Software Library Edition**。名字保持來源中立，以後再加目錄也不用改版名；About 視窗會同時列出 World of SAM 與 Outsoftware（experimental）。
 
-World of SAM 標誌右邊多了一個 **Outsoftware** 按鈕，會用同一個圖書館面板開啟第二份目錄：[Outsoftware](https://outsoftware.it/games/sam-coupe/) 發行的 **32 款 SAM Coupé 遊戲**，全部可玩。瀏覽、搜尋、排序、翻頁、多影像選擇與「About this software…」連結都和 WOS 圖書館一致；點 WOS 標誌會切回去，再點一次同一個按鈕則關閉面板。
+World of SAM 標誌右邊多了一個 **Outsoftware** 按鈕，會用同一個圖書館面板開啟第二份目錄：[Outsoftware](https://outsoftware.it/games/sam-coupe/) 發行的 **38 款 SAM Coupé 遊戲**，全部可玩。瀏覽、搜尋、排序、翻頁、多影像選擇與「About this software…」連結都和 WOS 圖書館一致；點 WOS 標誌會切回去，再點一次同一個按鈕則關閉面板。
 
-- 目錄由 `node tools/build-outsoftware.mjs` 從發行商自己的遊戲目錄頁產生，只收錄確實提供 ZIP 的項目，並略過發行商標示 **DENIED** 的標題（目前是 Everyone's a Wally、Tony、Stevedore）。
-- Outsoftware 沒有 CORS 標頭，所以 ZIP 是由 `tools/prefetch-media.mjs` 依產生的清單 `tools/prefetch-outsoftware.json` 在**建置／本機啟動時**抓到 `wasm/deploy/media/outsoftware/`（已加進 `.gitignore`，32 個合計約 6.9 MB）。不進版本控制，也不另行手動鏡像。
-- 多磁片壓縮檔會排序讓 **Disc 1** 先開機，下一片自動掛到 **磁碟 2**。壓縮檔內的**每一片**影像（Monkey Island 3 片、Wolfenstein 3D 6 片…）都會放進 **stand-by 托盤**：開啟 **File ▸ Disk 1 stand-by disks** 點選影像就能直接換入 D1，不必重新開機；目前插入的那片會打勾，換片前的修改會留在記憶體。退出磁碟時托盤也一併清空。**已知問題：** 發行商發布的 Monkey Island 影像中，`AUTO` 檔缺少 SAMDOS 自動執行欄位，SAMDOS 2.2 會顯示 `94 Wrong file type` 而無法進入遊戲，啟動器會顯示警告。WOS 目錄完全沒動（481 / 398）。
+- 目錄由 `node tools/build-outsoftware.mjs` 從發行商自己的遊戲目錄頁產生，只收錄確實提供 ZIP 的項目，並略過發行商標示 **DENIED** 的標題（目前是 Everyone's a Wally、Tony、Stevedore、Sydney Hunter）。
+- Outsoftware 沒有 CORS 標頭，所以 ZIP 是由 `tools/prefetch-media.mjs` 依產生的清單 `tools/prefetch-outsoftware.json` 在**建置／本機啟動時**抓到 `wasm/deploy/media/outsoftware/`（已加進 `.gitignore`，38 個合計約 9.5 MB）。不進版本控制，也不另行手動鏡像。
+- 多磁片壓縮檔會排序讓 **Disc 1** 先開機，下一片自動掛到 **磁碟 2**。壓縮檔內的**每一片**影像（Monkey Island 3 片、Wolfenstein 3D 6 片…）都會放進 **stand-by 托盤**：開啟 **File ▸ Disk 1 stand-by disks** 點選影像就能直接換入 D1，不必重新開機；目前插入的那片會打勾，換片前的修改會留在記憶體。退出磁碟時托盤也一併清空。**已知問題：** 發行商發布的 Monkey Island 影像中，`AUTO` 檔缺少 SAMDOS 自動執行欄位，SAMDOS 2.2 會顯示 `94 Wrong file type` 而無法進入遊戲，啟動器會顯示警告。WOS 目錄完全沒動（487 / 405）。
 
 
 ### 雲端載入語法範例

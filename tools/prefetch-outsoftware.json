@@ -42,9 +42,21 @@
     "optional": true
   },
   {
+    "path": "wasm/deploy/media/outsoftware/double_dragon_sam_mode4_v2.zip",
+    "url": "https://outsoftware.it/wp-content/uploads/2026/12/Double_Dragon_SAM_Mode4_v2.zip",
+    "note": "Outsoftware official SAM Coupé download for Double Dragon",
+    "optional": true
+  },
+  {
     "path": "wasm/deploy/media/outsoftware/dr-mario-sam-mode-4.zip",
     "url": "https://outsoftware.it/wp-content/uploads/outsoftware-dr-mario-sam-20261122/dr-mario-sam-mode-4.zip",
     "note": "Outsoftware official SAM Coupé download for Dr. Mario",
+    "optional": true
+  },
+  {
+    "path": "wasm/deploy/media/outsoftware/golden_axe_sam_mode4_v5.zip",
+    "url": "https://outsoftware.it/wp-content/uploads/2026/12/Golden_Axe_SAM_Mode4_v5.zip",
+    "note": "Outsoftware official SAM Coupé download for Golden Axe",
     "optional": true
   },
   {
@@ -120,6 +132,18 @@
     "optional": true
   },
   {
+    "path": "wasm/deploy/media/outsoftware/rampage.zip",
+    "url": "https://outsoftware.it/wp-content/uploads/outsoftware-rampage-sam/Rampage.zip",
+    "note": "Outsoftware official SAM Coupé download for Rampage",
+    "optional": true
+  },
+  {
+    "path": "wasm/deploy/media/outsoftware/r-type_sam_mode4_v2.zip",
+    "url": "https://outsoftware.it/wp-content/uploads/2026/12/R-Type_SAM_Mode4_v2.zip",
+    "note": "Outsoftware official SAM Coupé download for R-Type",
+    "optional": true
+  },
+  {
     "path": "wasm/deploy/media/outsoftware/skool-daze-sam-coupe.zip",
     "url": "https://outsoftware.it/wp-content/uploads/2026/10/skool-daze-sam-coupe.zip",
     "note": "Outsoftware official SAM Coupé download for Skool Daze",
@@ -129,6 +153,12 @@
     "path": "wasm/deploy/media/outsoftware/super-mario-bros-sam-mode-4.zip",
     "url": "https://outsoftware.it/wp-content/uploads/outsoftware-games-update-20261120/super-mario-bros-sam-mode-4.zip",
     "note": "Outsoftware official SAM Coupé download for Super Mario Bros.",
+    "optional": true
+  },
+  {
+    "path": "wasm/deploy/media/outsoftware/super_pang_sam_coupe.zip",
+    "url": "https://outsoftware.it/wp-content/uploads/2026/12/Super_Pang_SAM_Coupe.zip",
+    "note": "Outsoftware official SAM Coupé download for Super Pang",
     "optional": true
   },
   {
@@ -177,6 +207,12 @@
     "path": "wasm/deploy/media/outsoftware/wolfenstein-3d-sam-coupe.zip",
     "url": "https://outsoftware.it/wp-content/uploads/outsoftware-wolfenstein-sam-20261121/wolfenstein-3d-sam-coupe.zip",
     "note": "Outsoftware official SAM Coupé download for Wolfenstein 3D",
+    "optional": true
+  },
+  {
+    "path": "wasm/deploy/media/outsoftware/wonder_boy_sam.zip",
+    "url": "https://outsoftware.it/wp-content/uploads/2026/12/Wonder_Boy_SAM.zip",
+    "note": "Outsoftware official SAM Coupé download for Wonder Boy in Monster Land",
     "optional": true
   },
   {

@@ -23,7 +23,7 @@ SamCoupeWeb supports multiple ways to load media:
     *   `?d1=[URL]` - Mount Disk 1 and Auto-Boot.
     *   `?tape=[URL]` - Mount Tape and Auto-Boot.
     *   `?interface=atomlite&d2=[URL]` - Mount Hard Disk (.hdf) to AtomLite interface.
-*   **Built-in Library**: Click the **World of SAM** logo at the right end of the menu bar to browse 481 titles and boot them without any local file (see section 7).
+*   **Built-in Library**: Click the **World of SAM** logo at the right end of the menu bar to browse 487 titles and boot them without any local file (see section 7).
 
 ### 3. Controls & Interaction
 *   **Menu Bar**: Located at the top, providing access to:
@@ -59,13 +59,13 @@ Since the emulator runs in a Virtual File System (VFS), "saving" works different
 *   **WebGL Acceleration**: Enabled by default for 60fps-like smoothness. If you see a black screen, disable it via `View -> Use WebGL Acceleration`.
 
 ### 7. World of SAM Software Library (v1.2.17 WOS Edition)
-The **World of SAM** logo at the right end of the menu bar opens a library of **481 titles**, so nothing has to be downloaded beforehand:
+The **World of SAM** logo at the right end of the menu bar opens a library of **487 titles**, so nothing has to be downloaded beforehand:
 
 1. Pick a category: **Games**, **Demos** or **Utilities**. The breadcrumb at the top-left (`‹ Games`) takes you back.
-2. Choose a card: each shows a screenshot, the title and its release year (e.g. `13 out (2002)`). Sort with `A→Z`, `Z→A`, `Old→New` or `New→Old`, and page with `‹`, the page tabs and `›` in the bottom bar (`←`/`→` also work). The **search box** right of the category count (e.g. `Games 210 titles`) filters the list as you type — `/` focuses it, `Esc` clears it, `Enter` starts the first match, and it matches without accents (`coupe` finds `Coupé`).
+2. Choose a card: each shows a screenshot, the title and its release year (e.g. `13 out (2002)`). Sort with `A→Z`, `Z→A`, `Old→New` or `New→Old`, and page with `‹`, the page tabs and `›` in the bottom bar (`←`/`→` also work). The **search box** right of the category count (e.g. `Games 214 titles`) filters the list as you type — `/` focuses it, `Esc` clears it, `Enter` starts the first match, and it matches without accents (`coupe` finds `Coupé`).
 3. Click a card: the image is downloaded through the Corsfix proxy and auto-booted — `.dsk`/`.mgt`/`.sad` in **Disk 1**, `.tap`/`.tzx` on **tape**, `.hdf` on the **AtomLite Primary Master** (the emulator switches interface and re-boots), and `.zip` archives are unpacked in the browser first. The interface always follows the media: a hard-disk title switches to AtomLite, while picking a floppy or tape title after one switches back to **Floppy** and ejects the hard disk (so the previous HDF can no longer hijack the boot). If that hard disk has unsaved changes you are asked to save it first.
 4. If a product offers several images, a picker appears; the second disk of a 2-disk set is mounted in Disk 2.
-5. **398 of the 481 titles have a playable image**. The catalogue is built from World of SAM's JSON API, plus a small hand-maintained list for titles the API does not list (Google Drive, Dropbox, GitHub releases, archive.org). Copyright-restricted titles are filtered out completely instead of being shown as locked.
+5. **405 of the 487 titles have a playable image**. The catalogue is built from World of SAM's JSON API, plus a small hand-maintained list for titles the API does not list (Google Drive, Dropbox, GitHub releases, archive.org). Copyright-restricted titles are filtered out completely instead of being shown as locked.
 
 `Esc` (or the logo again) closes the library; the emulator is paused while it is open and resumes when the selected title boots. Products with no hosted image show **No download ↗** and open that product's page on worldofsam.org in a new tab (middle-click works too). After a title boots, an **About this software…** link appears in the status bar and points back to its World of SAM product page. The bundled catalogue is an expiring snapshot: opening the library warns once when it is over 14 days old, and a failed download offers the product page as a fallback; a weekly CI job regenerates it. Cloud images live in memory only, so if you want to keep one, use **File ▸ Save Disk 1** (or the matching drive) after it boots. While a title loads, a bright blinking banner at the top of the library reports `Downloading…`, `Extracting…` and `Booting…` (failures are shown in red).
 
@@ -75,9 +75,9 @@ The **World of SAM** logo at the right end of the menu bar opens a library of **
 
 This build is branded **v1.2.17 Software Library Edition**; the About box credits both World of SAM and Outsoftware (experimental).
 
-The **Outsoftware** badge to the right of the World of SAM logo opens the same panel with a second catalogue: **32 SAM Coupé games** from [Outsoftware](https://outsoftware.it/games/sam-coupe/). Everything in section 7 applies — search, sort, paging, multi-image picker, the "About this software…" link (pointing at the Outsoftware info page) and saving the mounted image. Click the World of SAM logo to switch back; click the active badge (or press `Esc`) to close.
+The **Outsoftware** badge to the right of the World of SAM logo opens the same panel with a second catalogue: **38 SAM Coupé games** from [Outsoftware](https://outsoftware.it/games/sam-coupe/). Everything in section 7 applies — search, sort, paging, multi-image picker, the "About this software…" link (pointing at the Outsoftware info page) and saving the mounted image. Click the World of SAM logo to switch back; click the active badge (or press `Esc`) to close.
 
-Titles the publisher marks **DENIED** are excluded. Because that site has no CORS headers, its ZIPs are prefetched from the publisher's own URLs at build time (or by `Run.bat` / `run.sh`) into a gitignored cache; no images or disks are committed. Multi-disk archives boot **Disc 1** and mount **Disc 2** automatically. To use the remaining disks (for example Disc 3 of Monkey Island or disks 3–6 of Wolfenstein 3D), open **File ▸ Disk 1 stand-by disks** and choose an image; it is inserted into D1 without rebooting. The checked item is the one currently inserted. Any edits to the previous disk are flushed into memory before the swap, but ejecting the drive clears the tray — save first if you need to keep them. **Known issue:** the published Monkey Island image has an `AUTO` file with no SAMDOS auto-run fields, so SAMDOS 2.2 reports `94 Wrong file type` instead of starting the loader. The launcher now uses the normal boot path and shows a warning; the other 31 titles are unaffected.
+Titles the publisher marks **DENIED** are excluded. Because that site has no CORS headers, its ZIPs are prefetched from the publisher's own URLs at build time (or by `Run.bat` / `run.sh`) into a gitignored cache; no images or disks are committed. Multi-disk archives boot **Disc 1** and mount **Disc 2** automatically. To use the remaining disks (for example Disc 3 of Monkey Island or disks 3–6 of Wolfenstein 3D), open **File ▸ Disk 1 stand-by disks** and choose an image; it is inserted into D1 without rebooting. The checked item is the one currently inserted. Any edits to the previous disk are flushed into memory before the swap, but ejecting the drive clears the tray — save first if you need to keep them. **Known issue:** the published Monkey Island image has an `AUTO` file with no SAMDOS auto-run fields, so SAMDOS 2.2 reports `94 Wrong file type` instead of starting the loader. The launcher now uses the normal boot path and shows a warning; the other 37 titles are unaffected.
 
 ---
 
@@ -98,7 +98,7 @@ SamCoupeWeb 提供多種直覺的載入方式：
     *   `?d1=[網址]` - 自動下載、掛載磁碟 1 並引導。
     *   `?tape=[網址]` - 自動載入錄音帶。
     *   `?interface=atomlite&d2=[網址]` - 掛載 HDF 硬碟影像至 AtomLite 介面。
-*   **內建圖書館**：點擊選單列最右側的 **World of SAM** 標誌，即可瀏覽 481 個標題並直接開機，無需任何本機檔案（詳見第 7 節）。
+*   **內建圖書館**：點擊選單列最右側的 **World of SAM** 標誌，即可瀏覽 487 個標題並直接開機，無需任何本機檔案（詳見第 7 節）。
 
 ### 3. 操作與互動
 *   **上方選單列**：
@@ -134,13 +134,13 @@ SamCoupeWeb 提供多種直覺的載入方式：
 *   **WebGL 硬體加速**：預設開啟。若遇到黑屏，請透過 `View` 選單取消勾選以改用軟體渲染。
 
 ### 7. World of SAM 軟體圖書館 (v1.2.17 WOS Edition)
-選單列最右側的 **World of SAM** 標誌按鈕會開啟內建的圖書館，收錄 **481 個標題**，不必事先下載任何檔案：
+選單列最右側的 **World of SAM** 標誌按鈕會開啟內建的圖書館，收錄 **487 個標題**，不必事先下載任何檔案：
 
 1. 選擇分類：**Games**、**Demos** 或 **Utilities**；左上角麵包屑（`‹ Games`）可回到分類。
-2. 挑選卡片：每張卡片顯示截圖、標題與發行年份（例如 `13 out (2002)`）。可用 `A→Z`、`Z→A`、`Old→New`、`New→Old` 排序，底部以 `‹`、頁碼頁籤、`›` 翻頁（`←`/`→` 亦可）。分類標題數（例如 `Games 210 titles`）右側的 **搜尋框** 會隨輸入即時篩選，`/` 聚焦、`Esc` 清除、`Enter` 啟動第一筆；比對忽略重音符號（`coupe` 可找到 `Coupé`）。
+2. 挑選卡片：每張卡片顯示截圖、標題與發行年份（例如 `13 out (2002)`）。可用 `A→Z`、`Z→A`、`Old→New`、`New→Old` 排序，底部以 `‹`、頁碼頁籤、`›` 翻頁（`←`/`→` 亦可）。分類標題數（例如 `Games 214 titles`）右側的 **搜尋框** 會隨輸入即時篩選，`/` 聚焦、`Esc` 清除、`Enter` 啟動第一筆；比對忽略重音符號（`coupe` 可找到 `Coupé`）。
 3. 點擊卡片：系統會透過 Corsfix 代理下載影像並自動開機 — `.dsk`/`.mgt`/`.sad` 掛入**磁碟 1**、`.tap`/`.tzx` 掛入**錄音帶**、`.hdf` 掛入 **AtomLite Primary Master**（模擬器會自動切換介面並重載），`.zip` 則先在瀏覽器內解壓。介面一律跟著媒體走：硬碟標題切到 AtomLite，之後再挑磁片或錄音帶標題會**切回 Floppy** 並卸下硬碟（先前掛著的 HDF 就不會再搶走去開機）；若該硬碟有未存的變更，會先問你要不要存檔。
 4. 若產品提供多個影像，會彈出選擇視窗；雙磁片組合的第二片會掛入磁碟 2。
-5. **481 個標題中有 398 個具備可開機影像**。目錄由 World of SAM 的 JSON API 產生，另以一份小型手工清單補上 API 沒收錄的標題（Google Drive、Dropbox、GitHub release、archive.org）。版權限制的標題會直接從目錄中濾除，不再以鎖定卡片顯示。
+5. **487 個標題中有 405 個具備可開機影像**。目錄由 World of SAM 的 JSON API 產生，另以一份小型手工清單補上 API 沒收錄的標題（Google Drive、Dropbox、GitHub release、archive.org）。版權限制的標題會直接從目錄中濾除，不再以鎖定卡片顯示。
 
 按 `Esc`（或再次點擊標誌）關閉圖書館；開啟期間模擬器會暫停，選定標題開機後恢復。沒有可下載影像的產品標示 **No download ↗**，點擊會另開新分頁前往該作品的 World of SAM 頁面（中鍵點擊亦可）；標題開機後，狀態列右側會出現 **About this software…** 連結，可直接回到該作品的 World of SAM 頁面。內建目錄是有時效的快照：超過 14 天開啟圖書館時會提示一次，下載失敗時也會提供產品頁連結；CI 每週會重新產生。雲端影像只存在記憶體，想留一份的話，開機後用 **File ▸ Save Disk 1**（或對應的磁碟機）即可存回本機。載入期間，圖書館正上方會以發光、閃爍的提示顯示 `Downloading…`、`Extracting…`、`Booting…`（失敗時轉為紅光）。
 
@@ -150,9 +150,9 @@ SamCoupeWeb 提供多種直覺的載入方式：
 
 這個版本的版名是 **v1.2.17 Software Library Edition**；About 視窗會同時致謝 World of SAM 與 Outsoftware（experimental）。
 
-World of SAM 標誌右邊的 **Outsoftware** 按鈕會用同一個面板開啟第二份目錄：[Outsoftware](https://outsoftware.it/games/sam-coupe/) 的 **32 款 SAM Coupé 遊戲**。第 7 節的功能都通用 — 搜尋、排序、翻頁、多影像選擇、「About this software…」連結（指向 Outsoftware 資訊頁）以及存回掛載中的影像。點 World of SAM 標誌可切回去；再點一次同一個按鈕或按 `Esc` 可關閉。
+World of SAM 標誌右邊的 **Outsoftware** 按鈕會用同一個面板開啟第二份目錄：[Outsoftware](https://outsoftware.it/games/sam-coupe/) 的 **38 款 SAM Coupé 遊戲**。第 7 節的功能都通用 — 搜尋、排序、翻頁、多影像選擇、「About this software…」連結（指向 Outsoftware 資訊頁）以及存回掛載中的影像。點 World of SAM 標誌可切回去；再點一次同一個按鈕或按 `Esc` 可關閉。
 
-發行商標示 **DENIED** 的標題已排除。該站沒有 CORS 標頭，因此 ZIP 會在建置時（或 `Run.bat` / `run.sh` 啟動時）從發行商自己的網址預取到不進版本控制的快取目錄；沒有提交任何影像或磁片。多磁片壓縮檔會以 **Disc 1** 開機並自動掛入 **Disc 2**。要用剩下的磁片（例如 Monkey Island 的 Disc 3、Wolfenstein 3D 的第 3～6 片），請開 **File ▸ Disk 1 stand-by disks** 選擇影像，會直接換入 D1 而不重新開機；打勾的是目前插入的那片。換片前對舊片的修改會先存到記憶體，但退出磁碟會清空托盤 — 要保留請先存檔。**已知問題：** 發行商發布的 Monkey Island 影像中，`AUTO` 檔缺少 SAMDOS 自動執行欄位，SAMDOS 2.2 會顯示 `94 Wrong file type`，無法進入載入畫面。啟動器現在使用正常開機流程並顯示警告；其餘 31 款不受影響。
+發行商標示 **DENIED** 的標題已排除。該站沒有 CORS 標頭，因此 ZIP 會在建置時（或 `Run.bat` / `run.sh` 啟動時）從發行商自己的網址預取到不進版本控制的快取目錄；沒有提交任何影像或磁片。多磁片壓縮檔會以 **Disc 1** 開機並自動掛入 **Disc 2**。要用剩下的磁片（例如 Monkey Island 的 Disc 3、Wolfenstein 3D 的第 3～6 片），請開 **File ▸ Disk 1 stand-by disks** 選擇影像，會直接換入 D1 而不重新開機；打勾的是目前插入的那片。換片前對舊片的修改會先存到記憶體，但退出磁碟會清空托盤 — 要保留請先存檔。**已知問題：** 發行商發布的 Monkey Island 影像中，`AUTO` 檔缺少 SAMDOS 自動執行欄位，SAMDOS 2.2 會顯示 `94 Wrong file type`，無法進入載入畫面。啟動器現在使用正常開機流程並顯示警告；其餘 37 款不受影響。
 
 ---
 

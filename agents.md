@@ -440,3 +440,16 @@
 
 **Status**: `main` 已包含完整 v1.2.17 Software Library Edition，11-27 的改動 squash 成單筆並已推送至 origin。
 
+---
+
+## 23. 2026-12-24：雙目錄快照刷新與文件/Git 更新
+
+使用者 `git pull` 後要求檢查兩個軟體目錄是否最新，並「更新文件 / git push」。
+
+- **Outsoftware**：repo 快照（2026-11-26）停在 32 筆，Pages 部署（2026-12-21）為 35 筆；官網當日 SAM Coupé 區段有 42 張卡片、39 個 ZIP。扣除仍標 DENIED 的 Everyone's a Wally（產品頁仍有 DENIED 字樣，列表已出現 ZIP）、Tony、Stevedore 與 Sydney Hunter 後為 38 筆。重新執行 `node tools/build-outsoftware.mjs`，新增 Double Dragon、Golden Axe、R-Type、Rampage、Super Pang、Wonder Boy in Monster Land；`tools/prefetch-outsoftware.json` 同步增至 38 個 ZIP（HEAD 合計約 9.46 MiB，全部 HTTP 200）。Wonder Boy 官方 ZIP 亦確認 HTTP 200（190,579 bytes）。
+- **World of SAM**：repo 快照（2026-11-25）481 / 398，Pages（2026-12-21）484 / 402；當日 live API 為 601 筆產品、其中 Game/Demo/Utility 398 筆，加 89 筆 curated extras 後重新執行 `node tools/build-library.mjs` 得 487 筆 / 405 筆可玩，分類 214 / 106 / 167，格式 mgt 195 / dsk 281 / zip 52。新增 Crimbo、Super Pang、Super Sprint、Turbo Mouse（Games）與 Catfish Merry Christmas 2026 Demo、Lightning Studios Christmas 2026 Demo（Demos），無移除項目。
+- **快取與文件**：`wasm/deploy/index.html` 的 `library-data.js` 與 `outsoftware-data.js` 快取參數 bump 到 `2026-12-24i`；`ReadMe.md` 與 `Manual.md` 中英的 WOS 481 / 398 改為 487 / 405，Outsoftware 32 / 約 6.9 MB 改為 38 / 約 9.5 MB，DENIED 清單補上 Sydney Hunter。
+- **驗證**：重新產生後的 `window.SAM_LIBRARY` 與 `window.OUTSOFTWARE_LIBRARY` 可正常解析，筆數與媒體數符合上列；兩份資料檔的快取 token 已同步。本次只刷新資料與文件，未在本機執行 WASM 重建或 CDP 煙霧測試。
+
+**Status**: 兩個目錄快照與文件已更新並推送至 origin；Pages 由 CI 部署後刷新至 487 / 405 與 38 筆。
+

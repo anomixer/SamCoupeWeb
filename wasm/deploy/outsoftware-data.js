@@ -1,11 +1,11 @@
 window.OUTSOFTWARE_LIBRARY = {
-  "generated": "2026-11-26T09:28:24.988Z",
+  "generated": "2026-12-24T06:19:42.767Z",
   "source": "Outsoftware",
   "categories": [
     {
       "key": "games",
       "label": "Games",
-      "count": 32
+      "count": 38
     }
   ],
   "items": [
@@ -115,6 +115,21 @@ window.OUTSOFTWARE_LIBRARY = {
       ]
     },
     {
+      "t": "Double Dragon",
+      "y": null,
+      "c": "games",
+      "u": "https://outsoftware.it/games/double-dragon-sam-coupe/",
+      "s": "https://outsoftware.it/wp-content/uploads/2026/12/double-dragon-sam-title.png",
+      "m": "Mode 4 · MGT",
+      "d": [
+        {
+          "n": "double_dragon_sam_mode4_v2.zip",
+          "u": "media/outsoftware/double_dragon_sam_mode4_v2.zip",
+          "t": "zip"
+        }
+      ]
+    },
+    {
       "t": "Dr. Mario",
       "y": null,
       "c": "games",
@@ -125,6 +140,21 @@ window.OUTSOFTWARE_LIBRARY = {
         {
           "n": "dr-mario-sam-mode-4.zip",
           "u": "media/outsoftware/dr-mario-sam-mode-4.zip",
+          "t": "zip"
+        }
+      ]
+    },
+    {
+      "t": "Golden Axe",
+      "y": null,
+      "c": "games",
+      "u": "https://outsoftware.it/games/golden-axe-sam-coupe/",
+      "s": "https://outsoftware.it/wp-content/uploads/2026/12/golden-axe-sam-title.png",
+      "m": "Mode 4 · MGT",
+      "d": [
+        {
+          "n": "golden_axe_sam_mode4_v5.zip",
+          "u": "media/outsoftware/golden_axe_sam_mode4_v5.zip",
           "t": "zip"
         }
       ]
@@ -310,6 +340,36 @@ window.OUTSOFTWARE_LIBRARY = {
       ]
     },
     {
+      "t": "R-Type",
+      "y": null,
+      "c": "games",
+      "u": "https://outsoftware.it/games/r-type-sam-coupe/",
+      "s": "https://outsoftware.it/wp-content/uploads/2026/12/R_Type_SAM_title.png",
+      "m": "Mode 4 · MGT",
+      "d": [
+        {
+          "n": "r-type_sam_mode4_v2.zip",
+          "u": "media/outsoftware/r-type_sam_mode4_v2.zip",
+          "t": "zip"
+        }
+      ]
+    },
+    {
+      "t": "Rampage",
+      "y": null,
+      "c": "games",
+      "u": "https://outsoftware.it/games/rampage-sam-coupe/",
+      "s": "https://outsoftware.it/wp-content/uploads/outsoftware-rampage-sam/title.png",
+      "m": "Mode 4 · MGT",
+      "d": [
+        {
+          "n": "rampage.zip",
+          "u": "media/outsoftware/rampage.zip",
+          "t": "zip"
+        }
+      ]
+    },
+    {
       "t": "Skool Daze",
       "y": null,
       "c": "games",
@@ -335,6 +395,21 @@ window.OUTSOFTWARE_LIBRARY = {
         {
           "n": "super-mario-bros-sam-mode-4.zip",
           "u": "media/outsoftware/super-mario-bros-sam-mode-4.zip",
+          "t": "zip"
+        }
+      ]
+    },
+    {
+      "t": "Super Pang",
+      "y": null,
+      "c": "games",
+      "u": "https://outsoftware.it/games/super-pang-sam-coupe/",
+      "s": "https://outsoftware.it/wp-content/uploads/2026/12/super-pang-sam-loading.png",
+      "m": "Mode 4 · MGT",
+      "d": [
+        {
+          "n": "super_pang_sam_coupe.zip",
+          "u": "media/outsoftware/super_pang_sam_coupe.zip",
           "t": "zip"
         }
       ]
@@ -455,6 +530,21 @@ window.OUTSOFTWARE_LIBRARY = {
         {
           "n": "wolfenstein-3d-sam-coupe.zip",
           "u": "media/outsoftware/wolfenstein-3d-sam-coupe.zip",
+          "t": "zip"
+        }
+      ]
+    },
+    {
+      "t": "Wonder Boy in Monster Land",
+      "y": null,
+      "c": "games",
+      "u": "https://outsoftware.it/games/wonder-boy-in-monster-land-sam-coupe/",
+      "s": "https://outsoftware.it/wp-content/uploads/2026/12/Wonder_Boy_SAM_title_trim.png",
+      "m": "Mode 4 · MGT",
+      "d": [
+        {
+          "n": "wonder_boy_sam.zip",
+          "u": "media/outsoftware/wonder_boy_sam.zip",
           "t": "zip"
         }
       ]
